@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HBAB Partner Network</title>
+<meta name="claude:search" content="The Healthcare Business Association at Berkeley's private partner network: a job board where biotech companies post jobs, internships and research roles and students apply, plus a directory of mentors who offer 20 minute coffee chats. Clean white pages with a deep Berkeley blue header, gold accents and a DNA helix drawing. Like a small career portal or recruiting hub for one club.">
+<meta name="description" content="The Healthcare Business Association at Berkeley's private network of biotech jobs, internships, research positions and mentor coffee chats.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+ <div class="wrap nav-in">
+  <a class="brand" href="#jobs" aria-label="HBAB Partner Network home">
+   <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#002676"/><path d="M10 9v14M22 9v14M10 16h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="25.5" cy="6.5" r="3.5" fill="#fdb515"/></svg>
+   <span><b>HBAB</b> Partner Network</span>
+  </a>
+  <nav id="tabs" class="tabs" aria-label="Sections"></nav>
+  <div class="who" id="who"></div>
+ </div>
+</header>
+<div id="demoBar"></div>
+
+<section class="hero" id="hero"></section>
+
+<main class="wrap main">
+ <div id="banner"></div>
+
+ <section id="v-signin" hidden>
+  <div class="steps">
+   <div class="step"><span class="num">1</span><h3>Students</h3><p>Sign in with your berkeley.edu email and you're in right away. Browse roles and apply in a few minutes.</p></div>
+   <div class="step"><span class="num">2</span><h3>Partner companies</h3><p>Once the HBAB board approves you, post roles and review your own applicants in one place.</p></div>
+   <div class="step"><span class="num">3</span><h3>Mentors</h3><p>Add a 20-minute booking link, and students book coffee chats straight onto your calendar.</p></div>
+  </div>
+ </section>
+
+ <section id="v-wait" hidden><div class="empty big"><svg class="empty-ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 13v12l8 5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><p id="waitText"></p></div></section>
+
+ <section id="v-jobs" hidden>
+  <div class="layout">
+   <aside class="panel filters" aria-label="Filters">
+    <label class="search"><span class="sr">Search</span><input id="q" type="search" placeholder="Search roles, companies, skills"></label>
+    <div class="fgroup"><h4>Kind</h4><div class="seg" id="kindChips" role="group" aria-label="Kind"></div></div>
+    <div class="fgroup"><h4>Schedule</h4><div class="seg" id="schedChips" role="group" aria-label="Schedule"></div></div>
+    <div class="fgroup"><h4>Location</h4><div class="seg" id="modeChips" role="group" aria-label="Location"></div></div>
+    <button class="link-btn" type="button" id="clearFilters">Clear filters</button>
+   </aside>
+   <div>
+    <div class="list-head"><p id="resultCount" class="muted"></p></div>
+    <div id="postList" class="roles"></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="v-mentors" hidden>
+  <div class="section-head"><div><h2>Coffee chats</h2><p class="muted">20 minutes with someone already working in biotech. Pick a mentor whose focus fits your question and book a time on their calendar.</p></div>
+   <select id="focusFilter" class="select" aria-label="Focus"><option value="">Any focus</option></select></div>
+  <div id="mentorList" class="mentors"></div>
+  <div id="mentorSide" class="panel form-panel" hidden>
+   <h2>Your mentor profile</h2>
+   <p class="muted">Paste a booking link set to 20 minutes, such as a Google Calendar appointment schedule or a Calendly page.</p>
+   <form id="mentorForm" class="form">
+    <div class="two"><label>Your name<input name="name" required maxlength="80"></label>
+    <label>Company<input name="company" required maxlength="80"></label></div>
+    <label>Role<input name="title" required maxlength="100" placeholder="Senior Scientist, BD Associate..."></label>
+    <fieldset class="fs"><legend>I can help with</legend><div class="checks" id="focusChecks"></div></fieldset>
+    <label>About you<textarea name="bio" maxlength="600" placeholder="Your path into biotech and what students usually ask you about."></textarea></label>
+    <div class="two"><label>Booking link <small>Starts with https://</small><input name="booking_url" type="url" required pattern="https://.*" placeholder="https://calendar.app.google/..."></label>
+    <label>Usually free <small>Optional</small><input name="availability" maxlength="120" placeholder="Tues and Thurs afternoons PT"></label></div>
+    <label class="toggle"><input type="checkbox" name="active" checked><span>Show me to students</span></label>
+    <div class="row"><button class="btn pri" type="submit">Save profile</button><button class="btn ghost danger" type="button" id="mentorDelete" hidden>Remove my profile</button></div>
+    <div class="msg" id="mentorMsg" aria-live="polite"></div>
+   </form>
+  </div>
+ </section>
+
+ <section id="v-post" hidden>
+  <div class="layout wide-left">
+   <div class="panel form-panel">
+    <h2 id="postHeading">Post an opportunity</h2>
+    <p class="muted">HBAB students apply here, and you review applicants under Your postings.</p>
+    <form id="postForm" class="form">
+     <input type="hidden" name="id">
+     <div class="two"><label>Company<input name="company" required maxlength="80"></label>
+     <label>Role title<input name="title" required maxlength="120"></label></div>
+     <div class="three"><label>Kind<select name="kind"><option>Internship</option><option>Job</option><option>Research</option></select></label>
+     <label>Schedule<select name="schedule"><option>Part-time</option><option>Full-time</option></select></label>
+     <label>Location type<select name="mode"><option>On-site</option><option>Hybrid</option><option>Remote</option></select></label></div>
+     <div class="three"><label>City<input name="location" maxlength="80" placeholder="South San Francisco, CA"></label>
+     <label>Pay <small>Optional</small><input name="pay" maxlength="60" placeholder="$28/hr"></label>
+     <label>Apply by <small>Blank = rolling</small><input name="deadline" type="date"></label></div>
+     <label>What the role involves<textarea name="description" required maxlength="4000"></textarea></label>
+     <label>Who should apply <small>Optional</small><textarea name="requirements" maxlength="2000" class="short" placeholder="Year, majors, lab skills..."></textarea></label>
+     <label>Your own application portal <small>Optional, starts with https://</small><input name="portal_url" type="url" pattern="https://.*"></label>
+     <div class="row"><button class="btn pri" type="submit" id="postSubmit">Post opportunity</button><button class="btn ghost" type="reset" id="postReset">Clear</button></div>
+     <div class="msg" id="postMsg" aria-live="polite"></div>
+    </form>
+   </div>
+   <div><h2 class="h-sm">Your postings</h2><div id="myPosts" class="stack"></div></div>
+  </div>
+ </section>
+
+ <section id="v-apps" hidden>
+  <div class="section-head"><div><h2>My applications</h2><p class="muted">Only you, the company you applied to and the HBAB board can see these.</p></div></div>
+  <div id="myApps" class="stack narrow"></div>
+ </section>
+
+ <section id="v-board" hidden>
+  <div class="section-head"><div><h2>Board</h2><p class="muted">Approve new partners and mentors, manage members and follow every application.</p></div><button class="btn" id="boardRefresh" type="button">Refresh</button></div>
+  <div class="stats" id="stats"></div>
+  <div class="board-grid">
+   <div><h3 class="h-sm">Waiting for approval</h3><div id="pending" class="stack"></div></div>
+   <div><h3 class="h-sm">Members</h3><div class="panel tight scroll"><table id="members"></table></div></div>
+  </div>
+  <h3 class="h-sm">Applications by posting</h3>
+  <div id="boardApps" class="stack"></div>
+ </section>
+</main>
+
+<footer class="foot"><div class="wrap foot-in"><span>Healthcare Business Association at Berkeley</span><a href="https://hbab-berkeley.github.io/#home">Main site</a></div></footer>
+
+<dialog id="applyDlg"><form class="form dlg" id="applyForm">
+ <div class="dlg-head"><div><p class="eyebrow" id="applyCo"></p><h2 id="applyTitle">Apply</h2></div><button class="icon-btn" type="button" id="applyX" aria-label="Close">×</button></div>
+ <p class="muted small">Only you, this company and the HBAB board see your application.</p>
+ <div class="two"><label>Full name<input name="full_name" required maxlength="80"></label>
+ <label>Email<input name="email" type="email" required maxlength="120"></label></div>
+ <div class="two"><label>Year<select name="year"><option>First year</option><option>Second year</option><option>Third year</option><option>Fourth year</option><option>Fifth year +</option><option>Graduate student</option></select></label>
+ <label>Major(s)<input name="major" required maxlength="120"></label></div>
+ <label>Resume link <small>Google Drive or Dropbox, set so anyone with the link can view</small><input name="resume_url" type="url" required pattern="https://.*" placeholder="https://drive.google.com/..."></label>
+ <label>LinkedIn <small>Optional</small><input name="linkedin_url" type="url" pattern="https://.*"></label>
+ <label>Why this role? <small>A few sentences</small><textarea name="why" required maxlength="1500"></textarea></label>
+ <div class="msg" id="applyMsg" aria-live="polite"></div>
+ <div class="row end"><button class="btn ghost" type="button" id="applyCancel">Cancel</button><button class="btn pri" type="submit" id="applySubmit">Submit application</button></div>
+</form></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
